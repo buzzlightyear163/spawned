@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPAWNED · Every coin launched on yours.</title>
+<meta name="description" content="pump.fun lets anyone launch a coin paired against any pump.fun coin. SPAWNED maps every family live: every kid, its volume, and the ones that rug.">
+<meta name="theme-color" content="#080B09">
+<meta property="og:title" content="SPAWNED · Every coin launched on yours.">
+<meta property="og:description" content="Live family trees for pump.fun Custom Pairs. Every kid, its volume, and the ones that rug.">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/" aria-label="SPAWNED home">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M30 24C37 15 42 13 47 13.5"/><path d="M33.5 32H48"/><path d="M30 40C36 48 40 50.5 44.5 50.5"/></g><circle cx="22" cy="32" r="12.5" fill="currentColor"/><circle cx="50.5" cy="13.5" r="5" fill="currentColor"/><circle cx="53" cy="32" r="5.5" fill="currentColor"/><circle cx="49" cy="50.5" r="4.5" fill="#FF4B3E"/></svg>
+    <span>SPAWNED</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#families">Families</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" id="buyBtn" href="#" target="_blank" rel="noopener" hidden>Buy $SPAWNED</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot"></span>Live on pump.fun Custom Pairs</p>
+      <h1>Every coin launched <em>on yours.</em></h1>
+      <p class="lede">Anyone can now launch a pump.fun coin paired against any other pump.fun coin, and every buy routes through the parent. SPAWNED maps each family live and flags the kids that rug.</p>
+      <form class="lookup" id="lookup" autocomplete="off">
+        <input id="lookupInput" type="text" inputmode="text" spellcheck="false" placeholder="Paste a coin CA or ticker" aria-label="Coin CA or ticker">
+        <button type="submit"><span>Trace family</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <p class="lookup-msg" id="lookupMsg" role="status"></p>
+      <dl class="hero-stats" id="heroStats">
+        <div><dt>Families live</dt><dd data-k="families">—</dd></div>
+        <div><dt>Kids born 24h</dt><dd data-k="born24">—</dd></div>
+        <div><dt>Kid volume 24h</dt><dd data-k="kidVol24">—</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="pills" id="pills" role="tablist" aria-label="Hot families"></div>
+      <div class="radar" id="radar">
+        <div class="radar-flow" id="radarFlow"></div>
+        <div class="radar-count" id="radarCount"></div>
+        <div class="radar-canvas">
+          <svg id="radarSvg" viewBox="0 0 1000 1000" role="img" aria-label="Family tree"></svg>
+          <div class="tip" id="tip" hidden></div>
+          <div class="radar-empty" id="radarEmpty" hidden></div>
+        </div>
+        <ul class="radar-legend">
+          <li><i class="lg-live"></i>Live</li>
+          <li><i class="lg-rug"></i>Rugged or dead</li>
+          <li><i class="lg-mig"></i>Migrated</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Just spawned">
+    <span class="ticker-label">Just spawned</span>
+    <div class="ticker-track"><div class="ticker-run" id="tickerRun"></div></div>
+  </div>
+
+  <section class="family" id="family">
+    <div class="sec-head">
+      <div class="fam-id" id="famId"></div>
+      <div class="fam-actions" id="famActions"></div>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="kids" id="kids"></div>
+  </section>
+
+  <section class="families" id="families">
+    <div class="sec-title">
+      <p class="eyebrow">Families today</p>
+      <h2>Who is <em>spawning</em> right now</h2>
+      <p class="sec-sub">Parents ranked by kids born in the last 24 hours, then by how much their kids trade.</p>
+    </div>
+    <div class="fam-grid" id="famGrid"></div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="sec-title">
+      <p class="eyebrow">How it works</p>
+      <h2>Kids are <em>buy pressure</em> for the parent</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n">01</span><h3>Custom Pairs</h3><p>Since 9 October a new pump.fun coin can be paired against almost any pump.fun coin instead of SOL. The pair is locked at launch and can never change.</p></li>
+      <li><span class="step-n">02</span><h3>Buys route through the parent</h3><p>Buying a kid means buying the parent first. Every kid that trades pushes volume through its parent's pool.</p></li>
+      <li><span class="step-n">03</span><h3>SPAWNED maps the tree</h3><p>We read every pool priced in the parent, on the pump.fun curve, PumpSwap, Meteora, Raydium and Orca, and draw the family live.</p></li>
+    </ol>
+  </section>
+
+  <section class="flags" id="flags">
+    <div class="sec-title">
+      <p class="eyebrow">Reading the tree</p>
+      <h2>Green grows. <em>Red is gone.</em></h2>
+    </div>
+    <div class="flag-grid">
+      <div class="flag"><i class="lg-live"></i><h3>Live</h3><p>Traded in the last hour. Size is 24h volume. A pulsing ring means it was born in the last 20 minutes.</p></div>
+      <div class="flag"><i class="lg-rug"></i><h3>Rugged</h3><p>Sits 90% or more below its top on 15-minute candles, fell more than 90%, or migrated and lost its liquidity.</p></div>
+      <div class="flag"><i class="lg-dead"></i><h3>Dead</h3><p>No trades in the last hour and almost nothing in six hours. Most kids end here within a few hours.</p></div>
+      <div class="flag"><i class="lg-mig"></i><h3>Migrated</h3><p>Finished the bonding curve and moved to PumpSwap. The gold ring marks a kid that made it.</p></div>
+    </div>
+    <p class="rings-note">Distance from the parent is age: newborns sit close, two-day-old kids sit on the outer ring.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="sec-title">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>What is a parent and what is a kid?</summary><p>A kid is a coin launched with another pump.fun coin as its pair instead of SOL. The coin it is paired against is the parent. Pools on other DEXes priced in the parent count as kids too.</p></details>
+      <details><summary>Can a kid have kids of its own?</summary><p>No. pump.fun allows one hop: a coin launched against another pump.fun coin cannot be used as a pair itself. Every family is one parent and its kids.</p></details>
+      <details><summary>Where does the data come from?</summary><p>DexScreener, GeckoTerminal and Jupiter, refreshed every 30 to 60 seconds. Kids still on the curve often have no price on DexScreener, so we fill them from GeckoTerminal.</p></details>
+      <details><summary>Why does a coin show no kids?</summary><p>Either nobody has launched on it yet, or its kids went quiet long enough ago that no data source lists them anymore.</p></details>
+      <details><summary>What comes next?</summary><p>Alerts when a kid runs 3x in volume within 15 minutes, a rug alarm when a kid's dev wallet sells, and a daily family leaderboard.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. SPAWNED shows on-chain data. Most kids die fast. Trade carefully.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <img src="/assets/mark.svg" alt="" width="36" height="36">
+    <div><strong>SPAWNED</strong><span>Every coin launched on yours.</span></div>
+  </div>
+  <div class="foot-ca" id="footCa" hidden></div>
+  <p class="foot-note">Data: DexScreener · GeckoTerminal · Jupiter. Not financial advice.</p>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
