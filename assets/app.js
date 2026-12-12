@@ -125,8 +125,9 @@
     nodes.filter((n) => n.k.fresh).slice(-3).forEach((n) => labelled.add(n.k.mint));
     if (labelled.size < 4) nodes.slice(-4).forEach((n) => labelled.add(n.k.mint));
     // place labels biggest-first and drop any that would overlap one already placed
-    const fs = matchMedia('(max-width: 900px)').matches ? 27 : 17;
-    const placed = [], labels = new Map();
+    const mob = matchMedia('(max-width: 900px)').matches, fs = mob ? 27 : 17;
+    // on desktop the flow number (top-left) and spawn count (top-right) sit over the radar: keep labels clear of them
+    const placed = mob ? [] : [[0, 0, 470, 130], [720, 0, 1000, 110]], labels = new Map();
     for (const nd of nodes.filter((n) => labelled.has(n.k.mint)).sort((a, b) => (b.k.vol.h24 || 0) - (a.k.vol.h24 || 0))) {
       const txt = sym(nd.k.symbol, 10), tw = txt.length * fs * 0.62;
       const ux = Math.cos(nd.a), uy = Math.sin(nd.a), off = nd.size + 10;
