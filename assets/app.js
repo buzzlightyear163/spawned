@@ -168,12 +168,12 @@
     const ps = sym(p.symbol, 10);
     let flow = '';
     if (t.flow !== null && t.flow !== undefined && t.kidVol24 > 0) flow = t.flow >= 1 ? ` · ${t.flow.toFixed(1)}x ${esc(ps)}'s own volume` : ` · ${Math.max(1, Math.round(t.flow * 100))}% of ${esc(ps)}'s own volume`;
-    $('#radarFlow').innerHTML = `<span class="big">${money(t.kidVol24)}</span><span class="small">kid volume through ${esc(ps)} · 24h${flow}</span>`;
-    $('#radarCount').innerHTML = `<b>${t.kids}</b> kids of <b>${esc(ps)}</b><br><b>${t.live}</b> live · <b>${t.rugged}</b> rugged · <b>${t.dead}</b> dead<br>last spawn ${esc(ageText(t.lastSpawn))}`;
+    $('#radarFlow').innerHTML = `<span class="big">${money(t.kidVol24)}</span><span class="small">spawn volume through ${esc(ps)} · 24h${flow}</span>`;
+    $('#radarCount').innerHTML = `<b>${t.kids}</b> spawns of <b>${esc(ps)}</b><br><b>${t.live}</b> live · <b>${t.rugged}</b> rugged · <b>${t.dead}</b> dead<br>last spawn ${esc(ageText(t.lastSpawn))}`;
     const empty = $('#radarEmpty');
     if (!fam.kids.length) {
       empty.hidden = false;
-      empty.innerHTML = p.found === false ? 'Could not find that coin on pump.fun.' : `No kids on ${esc(ps)} yet. Launch a coin on pump.fun with ${esc(ps)} as the pair and it shows up here.`;
+      empty.innerHTML = p.found === false ? 'Could not find that coin on pump.fun.' : `No spawns on ${esc(ps)} yet. Launch a coin on pump.fun with ${esc(ps)} as the pair and it shows up here.`;
     } else empty.hidden = true;
     hideTip();
   }
@@ -222,7 +222,7 @@
 
     const items = h.feed.slice(0, 30).map((f) => `<a href="?ca=${esc(f.parentMint)}" data-mint="${esc(f.parentMint)}"><b>${esc(sym(f.symbol, 12))}</b> spawned on <span class="on">${esc(sym(f.parent, 10))}</span> · ${esc(ago(f.createdAt))}</a>`).join('');
     const run = $('#tickerRun');
-    run.innerHTML = items ? items + items : '<span>Listening for new kids…</span>';
+    run.innerHTML = items ? items + items : '<span>Listening for new spawns…</span>';
     run.style.setProperty('--dur', Math.max(40, h.feed.slice(0, 30).length * 5) + 's');
 
     $('#famGrid').innerHTML = h.families.map((f, i) => {
@@ -231,10 +231,10 @@
         <span class="fc-rank">#${i + 1}</span>
         <div class="fc-head">${avatar(f.icon, f.symbol, f.mint)}<div><b>${esc(sym(f.symbol, 11))}</b><span>${esc(clean(f.name, 26))} · ${money(f.mcap)}</span></div></div>
         <div class="fc-seeds">${seeds}</div>
-        <div class="fc-stats"><div><span>Kids</span>${f.kidCount}</div><div><span>Born 24h</span>${f.born24}</div><div><span>Kid vol</span>${money(f.kidVol24)}</div></div>
-        <div class="kc-foot"><span>newest kid ${esc(ageText(f.newest))}</span><span>Trace →</span></div>
+        <div class="fc-stats"><div><span>Spawns</span>${f.kidCount}</div><div><span>Born 24h</span>${f.born24}</div><div><span>Spawn vol</span>${money(f.kidVol24)}</div></div>
+        <div class="kc-foot"><span>newest spawn ${esc(ageText(f.newest))}</span><span>Trace →</span></div>
       </button>`;
-    }).join('') || '<p class="sec-sub">No families on the radar right now.</p>';
+    }).join('') || '<p class="sec-sub">No hosts on the radar right now.</p>';
   }
 
   function renderPills() {
@@ -250,11 +250,11 @@
   /* ---------------- family section ---------------- */
   function renderFamily(fam) {
     const p = fam.parent, t = fam.totals, ps = sym(p.symbol, 10);
-    $('#famId').innerHTML = `${avatar(p.icon, p.symbol, p.mint)}<div style="min-width:0"><h2>The <em>${esc(ps)}</em> family</h2><p>${esc(clean(p.name, 28))} · mcap ${money(p.mcap)} · own volume 24h ${money(p.vol.h24)}</p></div>`;
-    $('#famActions').innerHTML = `<button class="btn" type="button" id="copyLink">Copy family link</button><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">pump.fun ↗</a><a class="btn" href="https://dexscreener.com/solana/${esc(p.mint)}" target="_blank" rel="noopener">DexScreener ↗</a>`;
+    $('#famId').innerHTML = `${avatar(p.icon, p.symbol, p.mint)}<div style="min-width:0"><h2>Spawns of <em>${esc(ps)}</em></h2><p>${esc(clean(p.name, 28))} · mcap ${money(p.mcap)} · own volume 24h ${money(p.vol.h24)}</p></div>`;
+    $('#famActions').innerHTML = `<button class="btn" type="button" id="copyLink">Copy link</button><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">pump.fun ↗</a><a class="btn" href="https://dexscreener.com/solana/${esc(p.mint)}" target="_blank" rel="noopener">DexScreener ↗</a>`;
     const flow = t.flow === null || t.flow === undefined ? '—' : t.flow >= 1 ? t.flow.toFixed(1) + 'x' : Math.round(t.flow * 100) + '%';
-    const m = [['Kids', t.kids, ''], ['Live', t.live, 'lime'], ['Rugged', t.rugged, 'red'], ['Dead', t.dead, 'red'], ['Migrated', t.migrated, 'gold'],
-      ['Born 24h', t.born24, ''], ['Kid volume 24h', money(t.kidVol24), 'lime'], ['Vs parent volume', flow, ''], ['Last spawn', ageText(t.lastSpawn), '']];
+    const m = [['Spawns', t.kids, ''], ['Live', t.live, 'lime'], ['Rugged', t.rugged, 'red'], ['Dead', t.dead, 'red'], ['Migrated', t.migrated, 'gold'],
+      ['Born 24h', t.born24, ''], ['Spawn volume 24h', money(t.kidVol24), 'lime'], ['Vs host volume', flow, ''], ['Last spawn', ageText(t.lastSpawn), '']];
     $('#metrics').innerHTML = m.map(([l, v, c]) => `<div class="metric"><span>${l}</span><b class="${c}">${esc(v)}</b></div>`).join('');
 
     const rank = { live: 0, rugged: 1, dead: 2 };
@@ -268,8 +268,8 @@
         <div class="kc-stats"><div><span>Mcap</span>${money(k.mcap)}</div><div><span>Vol 24h</span>${money(k.vol.h24)}</div><div><span>Age</span>${esc(ago(k.createdAt))}</div></div>
         <div class="kc-foot"><span class="${k.why && k.why.length ? 'why' : ''}">${esc(k.why && k.why.length ? k.why[0] : k.venue)}</span><a href="${esc(k.url)}" target="_blank" rel="noopener">Open ↗</a></div>
       </article>`;
-    }).join('') + (kids.length > 24 && !state.showAll ? `<button class="btn more" type="button" id="showAll">Show all ${kids.length} kids</button>` : '')
-      || `<p class="sec-sub">No kids yet. The first coin launched with ${esc(ps)} as its pair will show up here.</p>`;
+    }).join('') + (kids.length > 24 && !state.showAll ? `<button class="btn more" type="button" id="showAll">Show all ${kids.length} spawns</button>` : '')
+      || `<p class="sec-sub">No spawns yet. The first coin launched with ${esc(ps)} as its pair will show up here.</p>`;
   }
 
   /* ---------------- loading ---------------- */
@@ -296,7 +296,7 @@
       if (push) history.replaceState(null, '', '?ca=' + mint);
       return fam;
     } catch (e) {
-      if (!quiet) msg('Could not load that family right now. Try again in a few seconds.', true);
+      if (!quiet) msg('Could not load that coin right now. Try again in a few seconds.', true);
       throw e;
     } finally { radarEl.classList.remove('loading'); }
   }
@@ -315,7 +315,7 @@
     stopAuto();
     const v = $('#lookupInput').value.trim().replace(/^https?:\/\/\S*\//, '');
     if (!v) { msg('Paste a coin CA or a ticker.', true); return; }
-    msg('Tracing family…');
+    msg('Tracing spawns…');
     try {
       let mint = v;
       if (!isMint(v)) {
@@ -324,8 +324,8 @@
         mint = r.results[0].mint;
       }
       const fam = await loadFamily(mint, { push: true });
-      msg(fam ? `${fam.totals.kids} kids found for ${sym(fam.parent.symbol, 12)}.` : '');
-    } catch (err) { msg(err && err.status === 400 ? 'That does not look like a Solana CA.' : 'Could not load that family right now.', true); }
+      msg(fam ? `${fam.totals.kids} spawns found for ${sym(fam.parent.symbol, 12)}.` : '');
+    } catch (err) { msg(err && err.status === 400 ? 'That does not look like a Solana CA.' : 'Could not load that coin right now.', true); }
   });
 
   document.addEventListener('click', (e) => {
@@ -339,7 +339,7 @@
     if (e.target.id === 'copyLink') {
       const url = location.origin + '/?ca=' + (state.fam ? state.fam.parent.mint : '');
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { e.target.textContent = 'Link copied'; }, () => { e.target.textContent = url; });
-      setTimeout(() => { const b = $('#copyLink'); if (b) b.textContent = 'Copy family link'; }, 2200);
+      setTimeout(() => { const b = $('#copyLink'); if (b) b.textContent = 'Copy link'; }, 2200);
     }
     if (e.target.closest('#footCa') && CONFIG.ca && navigator.clipboard) navigator.clipboard.writeText(CONFIG.ca).then(() => { $('#footCa').textContent = 'CA copied'; });
   });
@@ -360,7 +360,7 @@
     if (!fromLink && state.hot && state.hot.families.length) {
       await loadFamily(state.hot.families[0].mint).catch(() => {});
     } else if (!fromLink) {
-      $('#radarEmpty').hidden = false; $('#radarEmpty').textContent = 'Radar is warming up. Paste a CA above to trace a family.';
+      $('#radarEmpty').hidden = false; $('#radarEmpty').textContent = 'Radar is warming up. Paste a CA above to trace its spawns.';
     }
     setInterval(() => { if (!document.hidden) loadHot(); }, 60000);
     setInterval(() => { if (!document.hidden && state.sel) { state.cache.delete(state.sel); loadFamily(state.sel, { animate: false, quiet: true }).catch(() => {}); } }, 30000);

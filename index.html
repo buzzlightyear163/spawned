@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SPAWNED · Every coin launched on yours.</title>
-<meta name="description" content="pump.fun lets anyone launch a coin paired against any pump.fun coin. SPAWNED maps every family live: every kid, its volume, and the ones that rug.">
+<meta name="description" content="pump.fun lets anyone launch a coin paired against any pump.fun coin. SPAWNED maps every host and its spawns live: every spawn, its volume, and the ones that rug.">
 <meta name="theme-color" content="#080B09">
 <meta property="og:title" content="SPAWNED · Every coin launched on yours.">
-<meta property="og:description" content="Live family trees for pump.fun Custom Pairs. Every kid, its volume, and the ones that rug.">
+<meta property="og:description" content="Live spawn trees for pump.fun Custom Pairs. Every spawn, its volume, and the ones that rug.">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
     <span>SPAWNED</span>
   </a>
   <nav class="nav-links">
-    <a href="#families">Families</a>
+    <a href="#families">Hosts</a>
     <a href="#how">How it works</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -33,26 +33,26 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="live-dot"></span>Live on pump.fun Custom Pairs</p>
       <h1>Every coin launched <em>on yours.</em></h1>
-      <p class="lede">Anyone can now launch a pump.fun coin paired against any other pump.fun coin, and every buy routes through the parent. SPAWNED maps each family live and flags the kids that rug.</p>
+      <p class="lede">Anyone can now launch a pump.fun coin paired against any other pump.fun coin, and every buy routes through the host. SPAWNED maps every host and its spawns live, and flags the spawns that rug.</p>
       <form class="lookup" id="lookup" autocomplete="off">
         <input id="lookupInput" type="text" inputmode="text" spellcheck="false" placeholder="Paste a coin CA or ticker" aria-label="Coin CA or ticker">
-        <button type="submit"><span>Trace family</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="submit"><span>Trace spawns</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
       <p class="lookup-msg" id="lookupMsg" role="status"></p>
       <dl class="hero-stats" id="heroStats">
-        <div><dt>Families live</dt><dd data-k="families">—</dd></div>
-        <div><dt>Kids born 24h</dt><dd data-k="born24">—</dd></div>
-        <div><dt>Kid volume 24h</dt><dd data-k="kidVol24">—</dd></div>
+        <div><dt>Hosts live</dt><dd data-k="families">—</dd></div>
+        <div><dt>Spawns 24h</dt><dd data-k="born24">—</dd></div>
+        <div><dt>Spawn volume 24h</dt><dd data-k="kidVol24">—</dd></div>
       </dl>
     </div>
 
     <div class="stage">
-      <div class="pills" id="pills" role="tablist" aria-label="Hot families"></div>
+      <div class="pills" id="pills" role="tablist" aria-label="Hot hosts"></div>
       <div class="radar" id="radar">
         <div class="radar-flow" id="radarFlow"></div>
         <div class="radar-count" id="radarCount"></div>
         <div class="radar-canvas">
-          <svg id="radarSvg" viewBox="0 0 1000 1000" role="img" aria-label="Family tree"></svg>
+          <svg id="radarSvg" viewBox="0 0 1000 1000" role="img" aria-label="Spawn tree"></svg>
           <div class="tip" id="tip" hidden></div>
           <div class="radar-empty" id="radarEmpty" hidden></div>
         </div>
@@ -81,9 +81,9 @@
 
   <section class="families" id="families">
     <div class="sec-title">
-      <p class="eyebrow">Families today</p>
+      <p class="eyebrow">Hosts today</p>
       <h2>Who is <em>spawning</em> right now</h2>
-      <p class="sec-sub">Parents ranked by kids born in the last 24 hours, then by how much their kids trade.</p>
+      <p class="sec-sub">Hosts ranked by spawns in the last 24 hours, then by how much their spawns trade.</p>
     </div>
     <div class="fam-grid" id="famGrid"></div>
   </section>
@@ -91,12 +91,12 @@
   <section class="how" id="how">
     <div class="sec-title">
       <p class="eyebrow">How it works</p>
-      <h2>Kids are <em>buy pressure</em> for the parent</h2>
+      <h2>Spawns are <em>buy pressure</em> for the host</h2>
     </div>
     <ol class="steps">
       <li><span class="step-n">01</span><h3>Custom Pairs</h3><p>Since 9 October a new pump.fun coin can be paired against almost any pump.fun coin instead of SOL. The pair is locked at launch and can never change.</p></li>
-      <li><span class="step-n">02</span><h3>Buys route through the parent</h3><p>Buying a kid means buying the parent first. Every kid that trades pushes volume through its parent's pool.</p></li>
-      <li><span class="step-n">03</span><h3>SPAWNED maps the tree</h3><p>We read every pool priced in the parent, on the pump.fun curve, PumpSwap, Meteora, Raydium and Orca, and draw the family live.</p></li>
+      <li><span class="step-n">02</span><h3>Buys route through the host</h3><p>Buying a spawn means buying the host first. Every spawn that trades pushes volume through its host's pool.</p></li>
+      <li><span class="step-n">03</span><h3>SPAWNED maps the tree</h3><p>We read every pool priced in the host, on the pump.fun curve, PumpSwap, Meteora, Raydium and Orca, and draw the spawn tree live.</p></li>
     </ol>
   </section>
 
@@ -108,10 +108,10 @@
     <div class="flag-grid">
       <div class="flag"><i class="lg-live"></i><h3>Live</h3><p>Traded in the last hour. Size is 24h volume. A pulsing ring means it was born in the last 20 minutes.</p></div>
       <div class="flag"><i class="lg-rug"></i><h3>Rugged</h3><p>Sits 90% or more below its top on 15-minute candles, fell more than 90%, or migrated and lost its liquidity.</p></div>
-      <div class="flag"><i class="lg-dead"></i><h3>Dead</h3><p>No trades in the last hour and almost nothing in six hours. Most kids end here within a few hours.</p></div>
-      <div class="flag"><i class="lg-mig"></i><h3>Migrated</h3><p>Finished the bonding curve and moved to PumpSwap. The gold ring marks a kid that made it.</p></div>
+      <div class="flag"><i class="lg-dead"></i><h3>Dead</h3><p>No trades in the last hour and almost nothing in six hours. Most spawns end here within a few hours.</p></div>
+      <div class="flag"><i class="lg-mig"></i><h3>Migrated</h3><p>Finished the bonding curve and moved to PumpSwap. The gold ring marks a spawn that made it.</p></div>
     </div>
-    <p class="rings-note">Distance from the parent is age: newborns sit close, two-day-old kids sit on the outer ring.</p>
+    <p class="rings-note">Distance from the host is age: newborns sit close, two-day-old spawns sit on the outer ring.</p>
   </section>
 
   <section class="faq" id="faq">
@@ -120,12 +120,12 @@
       <h2>Questions</h2>
     </div>
     <div class="faq-list">
-      <details><summary>What is a parent and what is a kid?</summary><p>A kid is a coin launched with another pump.fun coin as its pair instead of SOL. The coin it is paired against is the parent. Pools on other DEXes priced in the parent count as kids too.</p></details>
-      <details><summary>Can a kid have kids of its own?</summary><p>No. pump.fun allows one hop: a coin launched against another pump.fun coin cannot be used as a pair itself. Every family is one parent and its kids.</p></details>
-      <details><summary>Where does the data come from?</summary><p>DexScreener, GeckoTerminal and Jupiter, refreshed every 30 to 60 seconds. Kids still on the curve often have no price on DexScreener, so we fill them from GeckoTerminal.</p></details>
-      <details><summary>Why does a coin show no kids?</summary><p>Either nobody has launched on it yet, or its kids went quiet long enough ago that no data source lists them anymore.</p></details>
-      <details><summary>What comes next?</summary><p>Alerts when a kid runs 3x in volume within 15 minutes, a rug alarm when a kid's dev wallet sells, and a daily family leaderboard.</p></details>
-      <details><summary>Is this financial advice?</summary><p>No. SPAWNED shows on-chain data. Most kids die fast. Trade carefully.</p></details>
+      <details><summary>What is a host and what is a spawn?</summary><p>A spawn is a coin launched with another pump.fun coin as its pair instead of SOL. The coin it is paired against is its host. Pools on other DEXes priced in the host count as spawns too.</p></details>
+      <details><summary>Can a spawn host spawns of its own?</summary><p>No. pump.fun allows one hop: a coin launched against another pump.fun coin cannot be used as a pair itself. Every tree is one host and its spawns.</p></details>
+      <details><summary>Where does the data come from?</summary><p>DexScreener, GeckoTerminal and Jupiter, refreshed every 30 to 60 seconds. Spawns still on the curve often have no price on DexScreener, so we fill them from GeckoTerminal.</p></details>
+      <details><summary>Why does a coin show no spawns?</summary><p>Either nobody has launched on it yet, or its spawns went quiet long enough ago that no data source lists them anymore.</p></details>
+      <details><summary>What comes next?</summary><p>Alerts when a spawn runs 3x in volume within 15 minutes, a rug alarm when a spawn's dev wallet sells, and a daily host leaderboard.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. SPAWNED shows on-chain data. Most spawns die fast. Trade carefully.</p></details>
     </div>
   </section>
 </main>
