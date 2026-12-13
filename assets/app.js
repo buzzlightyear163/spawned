@@ -3,7 +3,7 @@
   'use strict';
 
   // Fill in at launch: the $SPAWNED mint shows the buy button and the CA in the footer.
-  const CONFIG = { ca: '' };
+  const CONFIG = { ca: 'Fgt7eQ71hu9jwt9zC44QRXZp4LhahuCwRuQ9Atncmjgx' };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
